@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cp-bg: #0a0a0c;
+  --cp-panel: #0f0f12;
+  --cp-elevated: #141418;
+  --cp-border: #1f1f23;
+  --cp-border-soft: #191a1e;
+  --cp-emerald: #10b981;
+  --cp-amber: #f59e0b;
+  --cp-blue: #3b82f6;
+  --cp-text: #e7e7ea;
+  --cp-muted: #8a8a94;
+  --cp-faint: #5a5a64;
+}
+
+* {
+  border-color: var(--cp-border);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--cp-bg);
+  color: var(--cp-text);
+  font-family: Inter, Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+  letter-spacing: -0.011em;
+}
+
+/* ---- Scrollbars: thin, quiet, precision-instrument feel ---- */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232329;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #34343d;
+  background-clip: content-box;
+}
+
+::selection {
+  background: rgba(16, 185, 129, 0.26);
+  color: #ffffff;
+}
+
+/* ---- Focus ring ---- */
+:focus-visible {
+  outline: 1px solid rgba(59, 130, 246, 0.55);
+  outline-offset: 2px;
+}
+
+/* ---- Utility surfaces ---- */
+@layer components {
+  .glass-header {
+    background: rgba(10, 10, 12, 0.72);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .glass-panel {
+    background: rgba(20, 20, 24, 0.66);
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+  }
+
+  .hairline {
+    border: 1px solid var(--cp-border);
+  }
+
+  .panel-title {
+    @apply text-2xs font-medium uppercase tracking-[0.16em] text-[#6b6b76];
+  }
+
+  .mono-label {
+    @apply font-mono text-2xs uppercase tracking-[0.14em] text-[#6b6b76];
+  }
+
+  /* Blueprint dot-grid canvas */
+  .blueprint-canvas {
+    background-color: #08080a;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(255, 255, 255, 0.07) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+    background-position: -1px -1px;
+  }
+
+  .blueprint-canvas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      rgba(59, 130, 246, 0.05),
+      transparent 70%
+    );
+  }
+
+  /* Verbatim code surface */
+  .code-surface {
+    background: linear-gradient(180deg, #0c0c0f 0%, #0a0a0c 100%);
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      #6b6b76 0%,
+      #d4d4da 45%,
+      #6b6b76 90%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* ---- Mermaid overrides: force the diagram into the obsidian palette ---- */
+.mermaid-host svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaid-host .node rect,
+.mermaid-host .node polygon,
+.mermaid-host .node circle,
+.mermaid-host .node path {
+  fill: #14141a !important;
+  stroke: #2c2c35 !important;
+  stroke-width: 1px !important;
+}
+
+.mermaid-host .node .label,
+.mermaid-host .node text,
+.mermaid-host .edgeLabel,
+.mermaid-host .edgeLabel text {
+  fill: #d6d6dd !important;
+  font-family: "JetBrains Mono", ui-monospace, monospace !important;
+  font-size: 12px !important;
+}
+
+.mermaid-host .edgePath path {
+  stroke: #3a3a45 !important;
+  stroke-width: 1.25px !important;
+}
+
+.mermaid-host .edgePath marker path {
+  fill: #3a3a45 !important;
+  stroke: #3a3a45 !important;
+}
+
+.mermaid-host .edgePath .edge-thickness-strong {
+  stroke: #3a3a45 !important;
+}
+
+.mermaid-host .cluster rect {
+  fill: rgba(20, 20, 26, 0.5) !important;
+  stroke: #26262e !important;
+  stroke-dasharray: 3 3 !important;
+}
+
+.mermaid-host .label {
+  fill: #d6d6dd !important;
+}
+
+/* ---- Syntax highlighting (prism, tuned to the obsidian palette) ---- */
+.code-surface .token.comment,
+.code-surface .token.prolog,
+.code-surface .token.doctype,
+.code-surface .token.cdata {
+  color: #55555f;
+  font-style: italic;
+}
+
+.code-surface .token.punctuation {
+  color: #6d6d78;
+}
+
+.code-surface .token.property,
+.code-surface .token.tag,
+.code-surface .token.constant,
+.code-surface .token.symbol,
+.code-surface .token.deleted {
+  color: #d2a24c;
+}
+
+.code-surface .token.boolean,
+.code-surface .token.number {
+  color: #e0913f;
+}
+
+.code-surface .token.selector,
+.code-surface .token.attr-name,
+.code-surface .token.string,
+.code-surface .token.char,
+.code-surface .token.builtin,
+.code-surface .token.inserted {
+  color: #5cc9a7;
+}
+
+.code-surface .token.operator,
+.code-surface .token.entity,
+.code-surface .token.url,
+.code-surface .language-css .token.string,
+.code-surface .style .token.string,
+.code-surface .token.variable {
+  color: #8ab4f8;
+}
+
+.code-surface .token.atrule,
+.code-surface .token.attr-value,
+.code-surface .token.function,
+.code-surface .token.class-name {
+  color: #c792ea;
+}
+
+.code-surface .token.keyword {
+  color: #7aa2f7;
+}
+
+.code-surface .token.regex,
+.code-surface .token.important {
+  color: #e0af68;
+}
+
+.code-surface .token.important,
+.code-surface .token.bold {
+  font-weight: 600;
+}
+
+.code-surface .token.italic {
+  font-style: italic;
+}
